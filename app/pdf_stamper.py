@@ -22,20 +22,36 @@ import click
 import fitz  # PyMuPDF
 
 # Load configuration
-from config import (
-    OFFICES,
-    OFFICE_NAMES,
-    AVAILABLE_OFFICES,
-    DEFAULT_SCALE,
-    DEFAULT_FONT_SIZE,
-    DEFAULT_STAMP_WIDTH_RATIO,
-    DEFAULT_STAMP_HEIGHT,
-    DEFAULT_MARGIN_RIGHT,
-    DEFAULT_MARGIN_BOTTOM,
-    SIGNED_DOTS,
-    TEXT_REGULAR,
-    TEXT_LAST_PAGE,
-)
+try:
+    from .config import (
+        OFFICES,
+        OFFICE_NAMES,
+        AVAILABLE_OFFICES,
+        DEFAULT_SCALE,
+        DEFAULT_FONT_SIZE,
+        DEFAULT_STAMP_WIDTH_RATIO,
+        DEFAULT_STAMP_HEIGHT,
+        DEFAULT_MARGIN_RIGHT,
+        DEFAULT_MARGIN_BOTTOM,
+        SIGNED_DOTS,
+        TEXT_REGULAR,
+        TEXT_LAST_PAGE,
+    )
+except ImportError:
+    from config import (
+        OFFICES,
+        OFFICE_NAMES,
+        AVAILABLE_OFFICES,
+        DEFAULT_SCALE,
+        DEFAULT_FONT_SIZE,
+        DEFAULT_STAMP_WIDTH_RATIO,
+        DEFAULT_STAMP_HEIGHT,
+        DEFAULT_MARGIN_RIGHT,
+        DEFAULT_MARGIN_BOTTOM,
+        SIGNED_DOTS,
+        TEXT_REGULAR,
+        TEXT_LAST_PAGE,
+    )
 
 # ---------------------------------------------------------------------------
 # Text templates
